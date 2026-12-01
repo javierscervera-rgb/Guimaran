@@ -21,9 +21,9 @@ Todas conservan la misma dirección que en la web antigua.
 
 `esteban-quimaran/` solo redirige a `esteban-guimaran/` (la lista de iglesias de la web antigua enlazaba a esa dirección, que no existía). `404.html` es la página de "no encontrada".
 
-Estilos en `assets/css/styles.css`; cabecera, menú y entrada de los botones de la portada en `assets/js/main.js`; lista y mapa de iglesias en `assets/js/mapa-iglesias.js`. Las páginas enlazan estos archivos con `?v=3`: si cambias alguno, sube ese número en todas las páginas para que los navegadores no usen la versión antigua guardada.
+Estilos en `assets/css/styles.css`; cabecera, menú y entrada de los botones de la portada en `assets/js/main.js`; lista y mapa de iglesias en `assets/js/mapa-iglesias.js`. Las páginas enlazan estos archivos con `?v=4`: si cambias alguno, sube ese número en todas las páginas para que los navegadores no usen la versión antigua guardada.
 
-**Mapa de iglesias** (La Unidad Pastoral → Mapa, o `/la-unidad-pastoral/#mapa`). Usa [Leaflet](https://leafletjs.com) y los mapas de [OpenStreetMap](https://www.openstreetmap.org), sin clave ni cuenta. Las coordenadas, el lema y la foto de cada iglesia están en los atributos `data-lat`, `data-lng`, `data-lema` y `data-foto` de su `<li>` en `la-unidad-pastoral/index.html`; las fotos pequeñas están en `assets/img/miniaturas/`. Las coordenadas salen de los enlaces de Google Maps de cada iglesia.
+**Mapa de iglesias** (La Unidad Pastoral → Mapa, o `/la-unidad-pastoral/#mapa`). Usa [MapLibre GL](https://maplibre.org) con los mapas de [OpenFreeMap](https://openfreemap.org) (datos de OpenStreetMap), sin clave ni cuenta. Está girado 26° (`GIRO` en `assets/js/mapa-iglesias.js`) para que el mar quede arriba y las iglesias ocupen todo el ancho. Las coordenadas, el lema y la foto de cada iglesia están en los atributos `data-lat`, `data-lng`, `data-lema` y `data-foto` de su `<li>` en `la-unidad-pastoral/index.html`; las fotos pequeñas están en `assets/img/miniaturas/`. Las coordenadas salen de los enlaces de Google Maps de cada iglesia.
 
 ## Scripts de Google: avisos, calendario y formulario
 
@@ -88,6 +88,7 @@ Los registros actuales de la web son de MyWebsite NOW y en IONOS no se pueden bo
 - Menú: las 11 iglesias juntas en un desplegable "Iglesias" (antes se veían dos y el resto quedaba bajo "···"). En el móvil hay botón de menú.
 - El icono de la pestaña y la imagen para compartir llevaban el logotipo antiguo con "Q"; ahora usan el de "G".
 - Textos alternativos en todas las fotos.
+- En cada iglesia, el botón "Más información" (que abre Google Maps) se llama ahora "Ver en mapas".
 - Quitados el aviso del Retiro de Alabanza (27–29 de noviembre) y su formulario de inscripción.
 - El gestor de avisos es una página independiente, sin la cabecera de la web, para que sus estilos no se mezclen con los de las demás páginas.
 - La portada ocupa todo el ancho (los estilos del bloque de botones la estrechaban).
