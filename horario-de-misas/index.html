@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horario de misas | Unidad Pastoral de Guimarán</title>
+  <meta name="description" content="Aquí puedes acceder al horario de misas actualizado en cada una de las iglesias de la Unidad Pastoral.">
+  <link rel="canonical" href="https://www.upguimaran.es/horario-de-misas/">
+  <meta property="og:title" content="Horario de misas">
+  <meta property="og:description" content="Aquí puedes acceder al horario de misas actualizado en cada una de las iglesias de la Unidad Pastoral.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.upguimaran.es/horario-de-misas/">
+  <meta property="og:image" content="https://www.upguimaran.es/assets/img/fondo-inicio.jpg">
+  <meta name="theme-color" content="#295f3f">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Ubuntu:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body class="tema-oscuro">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../"><img src="../assets/img/logo-guimaran.png" alt="Unidad Pastoral de Guimarán" width="455" height="430"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle__icono" aria-hidden="true"></span>Menú</button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="../">Inicio</a></li>
+          <li><a href="../la-unidad-pastoral/">La Unidad Pastoral</a></li>
+          <li><a href="../horario-de-misas/" aria-current="page">Horario de misas</a></li>
+          <li class="has-sub">
+            <button type="button" aria-expanded="false" aria-controls="menu-iglesias">Iglesias</button>
+            <ul class="sub" id="menu-iglesias">
+              <li><a href="../santiago-de-albandi/">Santiago de Albandi</a></li>
+              <li><a href="../lorenzo-de-carrio/">San Lorenzo de Carrió</a></li>
+              <li><a href="../juan-de-pervera/">San Juan de Pervera</a></li>
+              <li><a href="../anxelin-de-la-guarda/">Anxelín de la Guarda</a></li>
+              <li><a href="../iglesia-prendes/">Santa María de Prendes</a></li>
+              <li><a href="../esteban-guimaran/">San Esteban de Guimarán</a></li>
+              <li><a href="../santuario-remedios/">Santuario de los Remedios</a></li>
+              <li><a href="../eulalia-del-valle/">Santa Eulalia del Valle</a></li>
+              <li><a href="../santa-maria/">Santa María (Posada)</a></li>
+              <li><a href="../santiago-de-ambas/">Santiago de Ambás</a></li>
+              <li><a href="../san-juan-bautista/">San Juan Bautista</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="pagina">
+    <div class="wrap">
+      <div class="cabecera-pagina aparece">
+        <h1>HORARIO DE MISAS</h1>
+        <p>Aquí puedes acceder al horario de misas actualizado en cada una de las iglesias de la Unidad Pastoral.</p>
+      </div>
+      <div class="aparece" style="--d:.15s">
+        <div id="calendario-contenedor">
+          <div id="calendario-controles">
+            <div id="calendario-nav">
+              <button id="btn-mes-atras" title="Mes anterior">«</button>
+              <button id="btn-semana-atras" title="Semana anterior">‹</button>
+              <button id="btn-semana-adelante" title="Semana siguiente">›</button>
+              <button id="btn-mes-adelante" title="Mes siguiente">»</button><br>
+                    <button id="btn-hoy" class="hoy-btn" title="Volver a próximos eventos">Hoy</button>
+            </div>
+                    <span id="calendario-periodo-label">Próximos eventos</span><br>
+            <div id="calendario-slider-container">
+              <label for="calendario-slider">Nº eventos: <span id="calendario-slider-valor">15</span></label>
+              <input type="range" id="calendario-slider" min="7" max="50" value="15">
+            </div>
+          </div>
+          <div id="calendario-estado">Cargando eventos...</div>
+          <div id="calendario-error"></div>
+          <div id="calendario-lista"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unidad Pastoral Guimarán, diócesis de Oviedo</p>
+  </footer>
+  <script src="../assets/js/calendario.js"></script>
+</body>
+</html>

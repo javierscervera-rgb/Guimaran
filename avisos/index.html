@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de avisos | Unidad Pastoral de Guimarán</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+<style>
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Arial,
+        sans-serif;
+    background: #f4f6f8;
+    color: #202124;
+}
+/* =========================================
+   CABECERA
+========================================= */
+header {
+    height: 80px;
+    background: #ffffff;
+    border-bottom:
+        1px solid #e2e5e8;
+    padding:
+        15px 30px;
+    position: relative;
+    z-index: 10;
+}
+.header-inner {
+    width: 100%;
+    max-width: 1100px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.brand h1 {
+    margin: 0;
+    font-size: 24px;
+}
+.brand p {
+    margin:
+        4px 0 0;
+    color: #70757a;
+    font-size: 14px;
+}
+/* =========================================
+   BOTONES
+========================================= */
+button {
+    border: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+button:disabled {
+    opacity: .6;
+    cursor: default;
+}
+.btn-primary {
+    background: #59c1c0;
+    color: #111;
+    padding:
+        11px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 14px;
+}
+.btn-primary:hover {
+    opacity: .9;
+}
+.btn-secondary {
+    background: #f1f3f4;
+    color: #333;
+    padding:
+        11px 18px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+/* =========================================
+   ÁREA PRINCIPAL
+========================================= */
+.container {
+    width: 100%;
+    max-width: 1100px;
+    height: 80vh;
+    margin:
+        30px auto 0;
+    padding:
+        0 20px 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color:
+        #c7cbcf transparent;
+}
+/* Scroll Chrome / Edge / Safari */
+.container::-webkit-scrollbar {
+    width: 8px;
+}
+.container::-webkit-scrollbar-track {
+    background:
+        transparent;
+}
+.container::-webkit-scrollbar-thumb {
+    background:
+        #c7cbcf;
+    border-radius:
+        10px;
+}
+.container::-webkit-scrollbar-thumb:hover {
+    background:
+        #aeb3b7;
+}
+/* =========================================
+   CABECERA LISTADO
+========================================= */
+.list-header {
+    display: flex;
+    justify-content:
+        space-between;
+    align-items:
+        center;
+    margin-bottom: 15px;
+}
+.list-header h2 {
+    margin: 0;
+    font-size: 19px;
+}
+/* =========================================
+   SIN AVISOS / CARGANDO / ERROR
+========================================= */
+.empty {
+    background: #ffffff;
+    border:
+        1px solid #e2e5e8;
+    border-radius: 14px;
+    padding:
+        50px 20px;
+    text-align: center;
+    color: #70757a;
+}
+.empty-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+.empty-error {
+    color: #c5221f;
+}
+/* =========================================
+   TARJETA AVISO
+========================================= */
+.notice-card {
+    background: #ffffff;
+    border:
+        1px solid #e2e5e8;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    justify-content:
+        space-between;
+    gap: 20px;
+}
+.notice-content {
+    flex: 1;
+    min-width: 0;
+}
+.notice-title {
+    color: #111827;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+.notice-description {
+    color: #5f6368;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+.notice-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+    font-size: 12px;
+}
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding:
+        5px 9px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+.badge-active {
+    background: #e5f7ed;
+    color: #16834b;
+}
+.badge-scheduled {
+    background: #e8f0fe;
+    color: #1967d2;
+}
+.badge-expired {
+    background: #fce8e6;
+    color: #c5221f;
+}
+.badge-date {
+    background: #f1f3f4;
+    color: #5f6368;
+}
+/* =========================================
+   ACCIONES
+========================================= */
+.notice-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+}
+.action-btn {
+    background:
+        #f1f3f4;
+    padding:
+        8px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+.action-btn:hover {
+    background:
+        #e3e6e8;
+}
+.action-danger {
+    color:
+        #c5221f;
+}
+/* =========================================
+   MODAL
+========================================= */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        rgba(0,0,0,.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+.modal-overlay.open {
+    display: flex;
+}
+.modal {
+    background: #ffffff;
+    width: 100%;
+    max-width: 700px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,.25);
+}
+.modal-header {
+    padding:
+        20px 25px;
+    border-bottom:
+        1px solid #e5e7e9;
+    display: flex;
+    justify-content:
+        space-between;
+    align-items:
+        center;
+}
+.modal-header h2 {
+    margin: 0;
+    font-size: 20px;
+}
+.close-btn {
+    background: transparent;
+    font-size: 26px;
+    color: #777;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+.close-btn:hover {
+    background:
+        #f1f3f4;
+}
+/* =========================================
+   FORMULARIO
+========================================= */
+.form {
+    padding:
+        25px;
+}
+.form-group {
+    margin-bottom:
+        20px;
+}
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom:
+        7px;
+}
+.optional {
+    font-weight: 400;
+    color: #777;
+}
+input,
+textarea {
+    width: 100%;
+    border:
+        1px solid #dadce0;
+    border-radius: 8px;
+    padding:
+        11px 12px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+input:focus,
+textarea:focus {
+    border-color:
+        #59c1c0;
+    box-shadow:
+        0 0 0 2px
+        rgba(89,193,192,.15);
+}
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+.date-grid {
+    display: grid;
+    grid-template-columns:
+        1fr 1fr;
+    gap: 15px;
+}
+/* =========================================
+   BOTÓN OPCIONAL
+========================================= */
+.button-option {
+    background:
+        #f7f8f9;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+.checkbox-row input {
+    width: auto;
+}
+.button-fields {
+    display: none;
+}
+.button-fields.visible {
+    display: block;
+}
+/* =========================================
+   FOOTER MODAL
+========================================= */
+.modal-footer {
+    padding:
+        18px 25px;
+    border-top:
+        1px solid #e5e7e9;
+    display: flex;
+    justify-content:
+        flex-end;
+    gap: 10px;
+}
+/* =========================================
+   PREVISUALIZACIÓN
+========================================= */
+.preview-overlay {
+    position: fixed;
+    inset: 0;
+    background:
+        rgba(0,0,0,.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+}
+.preview-overlay.open {
+    display: flex;
+}
+.preview-window {
+    background:
+        #f4f6f8;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+}
+.preview-header {
+    background:
+        #ffffff;
+    padding:
+        15px 20px;
+    display: flex;
+    justify-content:
+        space-between;
+    align-items:
+        center;
+    border-bottom:
+        1px solid #ddd;
+}
+.preview-page {
+    padding:
+        45px 25px;
+}
+.site-notice {
+    max-width: 650px;
+    margin: auto;
+    background:
+        #ffffff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow:
+        0 4px 20px
+        rgba(0,0,0,.08);
+    border-left:
+        5px solid #59c1c0;
+}
+.site-notice h3 {
+    margin:
+        0 0 12px;
+    font-size: 25px;
+}
+.site-notice p {
+    color: #555;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    margin-bottom: 22px;
+}
+.site-notice a {
+    display: inline-block;
+    background:
+        #59c1c0;
+    color: #111;
+    text-decoration: none;
+    padding:
+        11px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 700px) {
+    body {
+        overflow: auto;
+    }
+    header {
+        height: auto;
+        min-height: 75px;
+        padding: 15px;
+    }
+    .header-inner {
+        align-items: center;
+    }
+    .brand h1 {
+        font-size: 20px;
+    }
+    .brand p {
+        display: none;
+    }
+    .container {
+        height: 80vh;
+        margin-top: 20px;
+        padding:
+            0 15px 25px;
+    }
+    .notice-card {
+        flex-direction:
+            column;
+    }
+    .notice-actions {
+        flex-direction:
+            row;
+        flex-wrap: wrap;
+    }
+    .date-grid {
+        grid-template-columns:
+            1fr;
+    }
+    .modal-overlay,
+    .preview-overlay {
+        padding: 10px;
+    }
+    .modal {
+        max-height:
+            95vh;
+    }
+    .form {
+        padding:
+            20px;
+    }
+    .modal-footer {
+        padding:
+            15px 20px;
+    }
+    .preview-page {
+        padding:
+            25px 15px;
+    }
+    .site-notice {
+        padding:
+            22px;
+    }
+}
+</style>
+</head>
+<body>
+<!-- ======================================
+     CABECERA
+====================================== -->
+<header>
+    <div class="header-inner">
+        <div class="brand">
+            <h1>
+                📢 Gestor de avisos
+            </h1>
+            <p>
+                Crea y administra los avisos de tu web
+            </p>
+        </div>
+        <button class="btn-primary" onclick="nuevoAviso()" type="button">
+            + Nuevo aviso
+        </button>
+    </div>
+</header>
+<!-- ======================================
+     CONTENIDO
+====================================== -->
+<main class="container" id="contenedorPrincipal">
+    <!-- LISTADO -->
+    <div class="list-header">
+        <h2>
+            Mis avisos
+        </h2>
+    </div>
+    <div id="listaAvisos"></div>
+</main>
+<!-- ======================================
+     MODAL EDITOR
+====================================== -->
+<div class="modal-overlay" id="modalEditor">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="tituloModal">
+                Nuevo aviso
+            </h2>
+            <button class="close-btn" onclick="cerrarEditor()" type="button">
+                ×
+            </button>
+        </div>
+        <form class="form" id="formAviso">
+            <input type="hidden" id="avisoId">
+            <!-- TÍTULO -->
+            <div class="form-group">
+                <label for="titulo">
+                    Título
+                </label>
+                <input type="text" id="titulo" placeholder="Ej.: Inscripciones abiertas" required="">
+            </div>
+            <!-- DESCRIPCIÓN -->
+            <div class="form-group">
+                <label for="descripcion">
+                    Descripción
+                </label>
+                <textarea id="descripcion" placeholder="Escribe aquí el contenido del aviso..." required=""></textarea>
+            </div>
+            <!-- BOTÓN -->
+            <div class="button-option">
+                <div class="checkbox-row">
+                    <input type="checkbox" id="tieneBoton" onchange="mostrarCamposBoton()">
+                    <label for="tieneBoton" style="margin:0;">
+                        Añadir un botón
+                        <span class="optional">
+                            (opcional)
+                        </span>
+                    </label>
+                </div>
+                <div class="button-fields" id="buttonFields">
+                    <div class="form-group">
+                        <label for="textoBoton">
+                            Texto del botón
+                        </label>
+                        <input type="text" id="textoBoton" placeholder="Ej.: Inscribirse">
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label for="urlBoton">
+                            URL
+                        </label>
+                        <input type="url" id="urlBoton" placeholder="https://ejemplo.com">
+                    </div>
+                </div>
+            </div>
+            <!-- FECHAS -->
+            <div class="date-grid">
+                <div class="form-group">
+                    <label for="fechaInicio">
+                        Fecha de inicio
+                    </label>
+                    <input type="date" id="fechaInicio" required="">
+                </div>
+                <div class="form-group">
+                    <label for="fechaCaducidad">
+                        Fecha de caducidad
+                    </label>
+                    <input type="date" id="fechaCaducidad" required="">
+                </div>
+            </div>
+        </form>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="cerrarEditor()" type="button">
+                Cancelar
+            </button>
+            <button class="btn-primary" onclick="guardarAviso()" type="button" id="btnGuardarAviso">
+                Guardar aviso
+            </button>
+        </div>
+    </div>
+</div>
+<!-- ======================================
+     MODAL PREVISUALIZACIÓN
+====================================== -->
+<div class="preview-overlay" id="modalPreview">
+    <div class="preview-window">
+        <div class="preview-header">
+            <strong>
+                Vista previa
+            </strong>
+            <button class="close-btn" onclick="cerrarPreview()" type="button">
+                ×
+            </button>
+        </div>
+        <div class="preview-page">
+            <div class="site-notice">
+                <h3 id="previewTitulo"></h3>
+                <p id="previewDescripcion"></p>
+                <a id="previewBoton" href="#" target="_blank" rel="noopener noreferrer" style="display:none;"></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* =========================================
+   CONFIGURACIÓN
+   ---------------------------------------
+   Pega aquí la URL de tu Web App de
+   Apps Script (Implementar > Nueva
+   implementación > Aplicación web).
+========================================= */
+const SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwcW6GCEq-BhCfEHkIGNzPXAwWhP87U8H4DsKa1jJrCj6OSgUb_Mi6MN793b9s26HsW/exec";
+
+let avisos = [];
+
+/* =========================================
+   INICIO
+   ---------------------------------------
+   Se fuerza la carga de los avisos en
+   cuanto el documento está listo, y
+   también si la página se recupera
+   desde la caché del navegador (bfcache),
+   para asegurar que siempre se muestren
+   los avisos guardados al entrar.
+========================================= */
+function iniciarCargaInicial() {
+    cargarAvisos();
+}
+
+/*
+   Si el script se ejecuta cuando el
+   documento YA está listo (por ejemplo
+   al incrustar esta página dentro de un
+   iframe/gadget, donde "DOMContentLoaded"
+   puede haberse disparado antes de que
+   este script se ejecute), el evento
+   nunca llegaría y los avisos no se
+   cargarían al entrar. Por eso
+   comprobamos el estado actual y, si
+   hace falta, cargamos de inmediato.
+*/
+if (
+    document.readyState === "loading"
+) {
+    document.addEventListener(
+        "DOMContentLoaded",
+        iniciarCargaInicial
+    );
+}
+else {
+    iniciarCargaInicial();
+}
+
+window.addEventListener(
+    "pageshow",
+    function(evento) {
+        if (evento.persisted) {
+            cargarAvisos();
+        }
+    }
+);
+
+/* =========================================
+   CARGAR AVISOS (GET al Apps Script)
+========================================= */
+async function cargarAvisos() {
+    mostrarCargando();
+    try {
+        const respuesta =
+            await fetch(SCRIPT_URL);
+        const datos =
+            await respuesta.json();
+
+        if (!datos.ok) {
+            throw new Error(
+                datos.error ||
+                "Error desconocido"
+            );
+        }
+
+        avisos =
+            datos.avisos.map(
+                normalizarAviso
+            );
+        renderizarAvisos();
+    }
+    catch (error) {
+        console.error(
+            "Error al cargar avisos:",
+            error
+        );
+        mostrarError();
+    }
+}
+
+/* =========================================
+   NORMALIZAR AVISO RECIBIDO DEL SHEET
+========================================= */
+function normalizarAviso(aviso) {
+    return {
+        id: String(aviso.id),
+        titulo: aviso.titulo || "",
+        descripcion:
+            aviso.descripcion || "",
+        tieneBoton:
+            aviso.tieneBoton === "Sí" ||
+            aviso.tieneBoton === true,
+        textoBoton:
+            aviso.textoBoton || "",
+        urlBoton:
+            aviso.urlBoton || "",
+        fechaInicio:
+            aviso.fechaInicio || "",
+        fechaCaducidad:
+            aviso.fechaCaducidad || ""
+    };
+}
+
+/* =========================================
+   ENVIAR ACCIÓN (POST al Apps Script)
+   ---------------------------------------
+   Usamos "text/plain" como Content-Type
+   para evitar que el navegador lance una
+   petición de preflight (OPTIONS), que
+   Apps Script no gestiona.
+========================================= */
+async function enviarAccion(payload) {
+    const respuesta =
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type":
+                    "text/plain;charset=utf-8"
+            },
+            body:
+                JSON.stringify(payload)
+        });
+    return respuesta.json();
+}
+
+/* =========================================
+   NUEVO AVISO
+========================================= */
+function nuevoAviso() {
+    document
+        .getElementById("formAviso")
+        .reset();
+    document
+        .getElementById("avisoId")
+        .value = "";
+    document
+        .getElementById("tituloModal")
+        .textContent =
+            "Nuevo aviso";
+    mostrarCamposBoton();
+    const hoy =
+        new Date()
+            .toISOString()
+            .split("T")[0];
+    document
+        .getElementById("fechaInicio")
+        .value = hoy;
+    document
+        .getElementById("fechaCaducidad")
+        .value = hoy;
+    document
+        .getElementById("modalEditor")
+        .classList.add("open");
+}
+
+/* =========================================
+   EDITAR
+========================================= */
+function editarAviso(id) {
+    const aviso =
+        avisos.find(
+            a => a.id === id
+        );
+    if (!aviso) return;
+    document
+        .getElementById("avisoId")
+        .value = aviso.id;
+    document
+        .getElementById("titulo")
+        .value = aviso.titulo;
+    document
+        .getElementById("descripcion")
+        .value = aviso.descripcion;
+    document
+        .getElementById("tieneBoton")
+        .checked = aviso.tieneBoton;
+    document
+        .getElementById("textoBoton")
+        .value =
+            aviso.textoBoton || "";
+    document
+        .getElementById("urlBoton")
+        .value =
+            aviso.urlBoton || "";
+    document
+        .getElementById("fechaInicio")
+        .value =
+            aviso.fechaInicio;
+    document
+        .getElementById("fechaCaducidad")
+        .value =
+            aviso.fechaCaducidad;
+    document
+        .getElementById("tituloModal")
+        .textContent =
+            "Editar aviso";
+    mostrarCamposBoton();
+    document
+        .getElementById("modalEditor")
+        .classList.add("open");
+}
+
+/* =========================================
+   GUARDAR AVISO (crear o editar)
+========================================= */
+async function guardarAviso() {
+    const titulo =
+        document
+            .getElementById("titulo")
+            .value
+            .trim();
+    const descripcion =
+        document
+            .getElementById("descripcion")
+            .value
+            .trim();
+    const tieneBoton =
+        document
+            .getElementById("tieneBoton")
+            .checked;
+    const textoBoton =
+        document
+            .getElementById("textoBoton")
+            .value
+            .trim();
+    const urlBoton =
+        document
+            .getElementById("urlBoton")
+            .value
+            .trim();
+    const fechaInicio =
+        document
+            .getElementById("fechaInicio")
+            .value;
+    const fechaCaducidad =
+        document
+            .getElementById("fechaCaducidad")
+            .value;
+
+    if (
+        !titulo ||
+        !descripcion ||
+        !fechaInicio ||
+        !fechaCaducidad
+    ) {
+        alert(
+            "Completa todos los campos obligatorios."
+        );
+        return;
+    }
+    if (
+        fechaCaducidad <
+        fechaInicio
+    ) {
+        alert(
+            "La fecha de caducidad no puede ser anterior a la fecha de inicio."
+        );
+        return;
+    }
+    if (
+        tieneBoton &&
+        (!textoBoton || !urlBoton)
+    ) {
+        alert(
+            "Si añades un botón debes indicar su texto y su URL."
+        );
+        return;
+    }
+
+    const id =
+        document
+            .getElementById("avisoId")
+            .value;
+
+    const payload = {
+        accion: id ? "editar" : "crear",
+        id: id,
+        titulo,
+        descripcion,
+        tieneBoton,
+        textoBoton,
+        urlBoton,
+        fechaInicio,
+        fechaCaducidad
+    };
+
+    const boton =
+        document.getElementById(
+            "btnGuardarAviso"
+        );
+    boton.disabled = true;
+    boton.textContent =
+        "Guardando...";
+
+    try {
+        const resultado =
+            await enviarAccion(payload);
+
+        if (!resultado.ok) {
+            alert(
+                "No se pudo guardar el aviso: " +
+                (resultado.error || "")
+            );
+            return;
+        }
+
+        cerrarEditor();
+        await cargarAvisos();
+
+        /*
+           MUY IMPORTANTE:
+           después de guardar volvemos
+           al principio del listado.
+        */
+        const contenedor =
+            document.getElementById(
+                "contenedorPrincipal"
+            );
+        contenedor.scrollTop = 0;
+    }
+    catch (error) {
+        console.error(error);
+        alert(
+            "Error de conexión al guardar el aviso."
+        );
+    }
+    finally {
+        boton.disabled = false;
+        boton.textContent =
+            "Guardar aviso";
+    }
+}
+
+/* =========================================
+   ELIMINAR
+========================================= */
+async function eliminarAviso(id) {
+    const aviso =
+        avisos.find(
+            a => a.id === id
+        );
+    if (!aviso) return;
+    const confirmar =
+        confirm(
+            `¿Seguro que quieres eliminar "${aviso.titulo}"?`
+        );
+    if (!confirmar) return;
+
+    try {
+        const resultado =
+            await enviarAccion({
+                accion: "eliminar",
+                id: id
+            });
+
+        if (!resultado.ok) {
+            alert(
+                "No se pudo eliminar el aviso: " +
+                (resultado.error || "")
+            );
+            return;
+        }
+
+        await cargarAvisos();
+    }
+    catch (error) {
+        console.error(error);
+        alert(
+            "Error de conexión al eliminar el aviso."
+        );
+    }
+}
+
+/* =========================================
+   DUPLICAR
+========================================= */
+async function duplicarAviso(id) {
+    const aviso =
+        avisos.find(
+            a => a.id === id
+        );
+    if (!aviso) return;
+
+    try {
+        const resultado =
+            await enviarAccion({
+                accion: "crear",
+                titulo:
+                    aviso.titulo +
+                    " (copia)",
+                descripcion:
+                    aviso.descripcion,
+                tieneBoton:
+                    aviso.tieneBoton,
+                textoBoton:
+                    aviso.textoBoton,
+                urlBoton:
+                    aviso.urlBoton,
+                fechaInicio:
+                    aviso.fechaInicio,
+                fechaCaducidad:
+                    aviso.fechaCaducidad
+            });
+
+        if (!resultado.ok) {
+            alert(
+                "No se pudo duplicar el aviso."
+            );
+            return;
+        }
+
+        await cargarAvisos();
+    }
+    catch (error) {
+        console.error(error);
+        alert(
+            "Error de conexión al duplicar el aviso."
+        );
+    }
+}
+
+/* =========================================
+   ESTADO
+========================================= */
+function obtenerEstado(aviso) {
+    const hoy =
+        new Date()
+            .toISOString()
+            .split("T")[0];
+    if (
+        hoy <
+        aviso.fechaInicio
+    ) {
+        return {
+            clase:
+                "badge-scheduled",
+            texto:
+                "Programado"
+        };
+    }
+    if (
+        hoy >
+        aviso.fechaCaducidad
+    ) {
+        return {
+            clase:
+                "badge-expired",
+            texto:
+                "Caducado"
+        };
+    }
+    return {
+        clase:
+            "badge-active",
+        texto:
+            "Activo"
+    };
+}
+
+/* =========================================
+   FORMATEAR FECHA
+========================================= */
+function formatearFecha(fecha) {
+    if (!fecha) return "";
+
+    /*
+       Google Sheets suele devolver las
+       fechas como texto ISO con hora
+       (p.ej. "2025-01-01T00:00:00.000Z").
+       Usamos Date para interpretarlas
+       bien y mostrar siempre dd/mm/aaaa,
+       en lugar de partir el texto a mano.
+    */
+    const fechaObjeto =
+        new Date(fecha);
+
+    if (
+        !isNaN(
+            fechaObjeto.getTime()
+        )
+    ) {
+        const dia = String(
+            fechaObjeto.getUTCDate()
+        ).padStart(2, "0");
+        const mes = String(
+            fechaObjeto.getUTCMonth() + 1
+        ).padStart(2, "0");
+        const anio =
+            fechaObjeto.getUTCFullYear();
+        return (
+            dia + "/" + mes + "/" + anio
+        );
+    }
+
+    /* Alternativa por si el valor no es una fecha válida para Date() */
+    const partes =
+        String(fecha).split("-");
+    if (partes.length !== 3) return fecha;
+    return (
+        partes[2].padStart(2, "0") +
+        "/" +
+        partes[1].padStart(2, "0") +
+        "/" +
+        partes[0]
+    );
+}
+
+/* =========================================
+   CARGANDO / ERROR
+========================================= */
+function mostrarCargando() {
+    const contenedor =
+        document.getElementById(
+            "listaAvisos"
+        );
+    contenedor.innerHTML = `
+        <div class="empty">
+            <div class="empty-icon">
+                ⏳
+            </div>
+            <strong>
+                Cargando avisos...
+            </strong>
+        </div>
+    `;
+}
+
+function mostrarError() {
+    const contenedor =
+        document.getElementById(
+            "listaAvisos"
+        );
+    contenedor.innerHTML = `
+        <div class="empty">
+            <div class="empty-icon empty-error">
+                ⚠️
+            </div>
+            <strong class="empty-error">
+                No se pudieron cargar los avisos
+            </strong>
+            <p>
+                Comprueba que la URL del Apps Script
+                es correcta y que la implementación
+                permite el acceso.
+            </p>
+        </div>
+    `;
+}
+
+/* =========================================
+   RENDERIZAR AVISOS
+========================================= */
+function renderizarAvisos() {
+    const contenedor =
+        document.getElementById(
+            "listaAvisos"
+        );
+    contenedor.innerHTML = "";
+    if (avisos.length === 0) {
+        contenedor.innerHTML = `
+            <div class="empty">
+                <div class="empty-icon">
+                    📢
+                </div>
+                <strong>
+                    No tienes avisos todavía
+                </strong>
+                <p>
+                    Crea tu primer aviso utilizando
+                    el botón "Nuevo aviso".
+                </p>
+            </div>
+        `;
+        return;
+    }
+    const orden = {
+        "Activo": 1,
+        "Programado": 2,
+        "Caducado": 3
+    };
+    const ordenados =
+        [...avisos].sort(
+            (a, b) => {
+                return (
+                    orden[
+                        obtenerEstado(a).texto
+                    ]
+                    -
+                    orden[
+                        obtenerEstado(b).texto
+                    ]
+                );
+            }
+        );
+    ordenados.forEach(
+        aviso => {
+            const estado =
+                obtenerEstado(aviso);
+            const boton =
+                aviso.tieneBoton
+                ? `
+                    <span
+                        class="badge badge-date"
+                    >
+                        🔗
+                        ${escapeHTML(
+                            aviso.textoBoton
+                        )}
+                    </span>
+                  `
+                : "";
+            const card =
+                document.createElement(
+                    "div"
+                );
+            card.className =
+                "notice-card";
+            card.innerHTML = `
+                <div class="notice-content">
+                    <div class="notice-title">
+                        ${escapeHTML(
+                            aviso.titulo
+                        )}
+                    </div>
+                    <div class="notice-description">
+                        ${escapeHTML(
+                            aviso.descripcion
+                        )}
+                    </div>
+                    <div class="notice-meta">
+                        <span
+                            class="badge ${estado.clase}"
+                        >
+                            ${estado.texto}
+                        </span>
+                        <span
+                            class="badge badge-date"
+                        >
+                            📅
+                            ${formatearFecha(
+                                aviso.fechaInicio
+                            )}
+                            →
+                            ${formatearFecha(
+                                aviso.fechaCaducidad
+                            )}
+                        </span>
+                        ${boton}
+                    </div>
+                </div>
+                <div class="notice-actions">
+                    <button
+                        class="action-btn"
+                        onclick="previsualizar('${aviso.id}')"
+                    >
+                        👁️ Vista previa
+                    </button>
+                    <button
+                        class="action-btn"
+                        onclick="editarAviso('${aviso.id}')"
+                    >
+                        ✏️ Editar
+                    </button>
+                    <button
+                        class="action-btn"
+                        onclick="duplicarAviso('${aviso.id}')"
+                    >
+                        📋 Duplicar
+                    </button>
+                    <button
+                        class="action-btn action-danger"
+                        onclick="eliminarAviso('${aviso.id}')"
+                    >
+                        🗑️ Eliminar
+                    </button>
+                </div>
+            `;
+            contenedor.appendChild(
+                card
+            );
+        }
+    );
+}
+
+/* =========================================
+   PREVISUALIZACIÓN
+========================================= */
+function previsualizar(id) {
+    const aviso =
+        avisos.find(
+            a => a.id === id
+        );
+    if (!aviso) return;
+    document
+        .getElementById("previewTitulo")
+        .textContent =
+            aviso.titulo;
+    document
+        .getElementById("previewDescripcion")
+        .textContent =
+            aviso.descripcion;
+    const boton =
+        document.getElementById(
+            "previewBoton"
+        );
+    if (aviso.tieneBoton) {
+        boton.textContent =
+            aviso.textoBoton;
+        boton.href =
+            aviso.urlBoton;
+        boton.style.display =
+            "inline-block";
+    }
+    else {
+        boton.style.display =
+            "none";
+    }
+    document
+        .getElementById("modalPreview")
+        .classList.add("open");
+}
+
+/* =========================================
+   CERRAR EDITOR
+========================================= */
+function cerrarEditor() {
+    document
+        .getElementById("modalEditor")
+        .classList.remove(
+            "open"
+        );
+}
+
+/* =========================================
+   CERRAR PREVIEW
+========================================= */
+function cerrarPreview() {
+    document
+        .getElementById("modalPreview")
+        .classList.remove(
+            "open"
+        );
+}
+
+/* =========================================
+   MOSTRAR CAMPOS DEL BOTÓN
+========================================= */
+function mostrarCamposBoton() {
+    const activo =
+        document
+            .getElementById("tieneBoton")
+            .checked;
+    const campos =
+        document.getElementById(
+            "buttonFields"
+        );
+    campos.classList.toggle(
+        "visible",
+        activo
+    );
+}
+
+/* =========================================
+   ESCAPE HTML
+========================================= */
+function escapeHTML(texto) {
+    return String(texto)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+}
+
+/* =========================================
+   CERRAR AL PULSAR FUERA
+========================================= */
+document
+    .getElementById("modalEditor")
+    .addEventListener(
+        "click",
+        function(e) {
+            if (
+                e.target === this
+            ) {
+                cerrarEditor();
+            }
+        }
+    );
+document
+    .getElementById("modalPreview")
+    .addEventListener(
+        "click",
+        function(e) {
+            if (
+                e.target === this
+            ) {
+                cerrarPreview();
+            }
+        }
+    );
+
+/* =========================================
+   ESC PARA CERRAR
+========================================= */
+document.addEventListener(
+    "keydown",
+    function(e) {
+        if (
+            e.key === "Escape"
+        ) {
+            cerrarEditor();
+            cerrarPreview();
+        }
+    }
+);
+</script>
+</body>
+</html>

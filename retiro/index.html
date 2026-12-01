@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retiro de alabanza: formulario de inscripción | Unidad Pastoral de Guimarán</title>
+  <meta name="description" content="Formulario de inscripción al Retiro de alabanza de la Unidad Pastoral de Guimarán.">
+  <link rel="canonical" href="https://www.upguimaran.es/retiro/">
+  <meta property="og:title" content="Retiro de alabanza: formulario de inscripción">
+  <meta property="og:description" content="Formulario de inscripción al Retiro de alabanza de la Unidad Pastoral de Guimarán.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.upguimaran.es/retiro/">
+  <meta property="og:image" content="https://www.upguimaran.es/assets/img/fondo-inicio.jpg">
+  <meta name="theme-color" content="#295f3f">
+  <link rel="icon" href="../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Ubuntu:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="../assets/js/main.js" defer></script>
+</head>
+<body class="tema-inicio">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../"><img src="../assets/img/logo-guimaran.png" alt="Unidad Pastoral de Guimarán" width="455" height="430"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-toggle__icono" aria-hidden="true"></span>Menú</button>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="../">Inicio</a></li>
+          <li><a href="../la-unidad-pastoral/">La Unidad Pastoral</a></li>
+          <li><a href="../horario-de-misas/">Horario de misas</a></li>
+          <li class="has-sub">
+            <button type="button" aria-expanded="false" aria-controls="menu-iglesias">Iglesias</button>
+            <ul class="sub" id="menu-iglesias">
+              <li><a href="../santiago-de-albandi/">Santiago de Albandi</a></li>
+              <li><a href="../lorenzo-de-carrio/">San Lorenzo de Carrió</a></li>
+              <li><a href="../juan-de-pervera/">San Juan de Pervera</a></li>
+              <li><a href="../anxelin-de-la-guarda/">Anxelín de la Guarda</a></li>
+              <li><a href="../iglesia-prendes/">Santa María de Prendes</a></li>
+              <li><a href="../esteban-guimaran/">San Esteban de Guimarán</a></li>
+              <li><a href="../santuario-remedios/">Santuario de los Remedios</a></li>
+              <li><a href="../eulalia-del-valle/">Santa Eulalia del Valle</a></li>
+              <li><a href="../santa-maria/">Santa María (Posada)</a></li>
+              <li><a href="../santiago-de-ambas/">Santiago de Ambás</a></li>
+              <li><a href="../san-juan-bautista/">San Juan Bautista</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="pagina">
+    <div class="wrap">
+      <div class="cabecera-pagina retiro-cabecera aparece">
+        <h1>Retiro de alabanza<br>FORMULARIO DE INSCRIPCIÓN</h1>
+      </div>
+      <div class="aparece" style="--d:.15s">
+        <div class="form-retiro">
+          <div id="vistaFormulario">
+            <h1>Inscripción</h1>
+            <p class="intro">Elige uno o varios días. Cada día tiene 50 plazas.</p>
+            <div id="aviso" class="aviso info" role="status" aria-live="polite">Comprobando plazas disponibles…</div>
+            <form id="formulario" novalidate="">
+              <div class="campo">
+                <label class="etiqueta" for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" autocomplete="given-name" required="">
+              </div>
+              <div class="campo">
+                <label class="etiqueta" for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" name="apellidos" autocomplete="family-name" required="">
+              </div>
+              <div class="campo">
+                <label class="etiqueta" for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required="">
+              </div>
+              <fieldset id="dias">
+                <legend>Días a los que asistirás</legend>
+                <p class="ayuda">Puedes marcar más de uno.</p>
+                <label class="dia" data-dia="Viernes">
+                  <input type="checkbox" name="dias" value="Viernes" disabled="">
+                  <span class="nombre">Viernes</span>
+                  <span class="plazas">Cargando…</span>
+                </label>
+                <label class="dia" data-dia="Sábado">
+                  <input type="checkbox" name="dias" value="Sábado" disabled="">
+                  <span class="nombre">Sábado</span>
+                  <span class="plazas">Cargando…</span>
+                </label>
+                <label class="dia" data-dia="Domingo">
+                  <input type="checkbox" name="dias" value="Domingo" disabled="">
+                  <span class="nombre">Domingo</span>
+                  <span class="plazas">Cargando…</span>
+                </label>
+              </fieldset>
+              <div class="web" aria-hidden="true">
+                <label>No rellenar <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+              </div>
+              <button type="submit" id="enviar" disabled="">Inscribirme</button>
+            </form>
+          </div>
+          <div id="vistaGracias" class="confirmacion" hidden="">
+            <h2>Inscripción registrada</h2>
+            <p id="resumen"></p>
+            <p>Gracias. Ya puedes cerrar esta página.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Unidad Pastoral Guimarán, diócesis de Oviedo</p>
+  </footer>
+  <script src="../assets/js/retiro.js"></script>
+</body>
+</html>

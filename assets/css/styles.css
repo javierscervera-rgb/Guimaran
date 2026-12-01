@@ -1,0 +1,1054 @@
+/* Unidad Pastoral de Guimarán — estilos comunes
+   Colores y tipografías tomados de la web original (IONOS MyWebsite). */
+
+:root {
+  --verde: #295f3f;          /* cabecera al hacer scroll, pie y menús */
+  --verde-boton: #114927;    /* botón "Más información" */
+  --verde-boton-claro: #2c5f2d; /* texto de los botones blancos y del calendario */
+  --verde-titulo-inicio: #83d5a7;
+  --verde-titulo-oscuro: #4f8466;
+  --verde-titulo-claro: #3d6850;
+  --niebla: #dce5e5;         /* texto claro */
+  --gris: #454545;           /* texto oscuro */
+  --gris-pie: #d7d7d7;
+  --turquesa: #59c1c0;       /* avisos */
+
+  --font: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-titulos: Arial, Helvetica, sans-serif;
+  --font-menu: "Ubuntu", "Roboto", system-ui, sans-serif;
+
+  --cabecera: 104px;
+  --ancho: 72rem;
+  --margen: clamp(1.25rem, 4vw, 2.5rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--gris);
+  background: #1d2a22;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--verde-titulo-inicio);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: .6rem 1rem;
+  background: #fff;
+  color: var(--gris);
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: var(--margen);
+}
+
+/* ---------- Cabecera ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  transition: background-color .35s ease, box-shadow .35s ease;
+}
+.site-header.is-scrolled,
+.tema-claro .site-header,
+.menu-abierto .site-header {
+  background: var(--verde);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .18);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--cabecera);
+  padding-inline: clamp(1rem, 2vw, 1.5rem);
+}
+
+.brand img {
+  width: auto;
+  height: 76px;
+  transition: height .35s ease;
+}
+.is-scrolled .brand img { height: 64px; }
+
+.nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav > ul {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+.nav a,
+.nav button {
+  display: block;
+  font: 400 16px/1.2 var(--font-menu);
+  color: var(--niebla);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: 100px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+}
+.nav a:hover,
+.nav button:hover { background: rgba(255, 255, 255, .14); }
+.nav a[aria-current="page"],
+.nav .is-current > button {
+  background: #fff;
+  color: var(--gris);
+  text-shadow: none;
+}
+
+.nav .has-sub { position: relative; }
+.nav .has-sub > button::after {
+  content: "";
+  display: inline-block;
+  width: .45em;
+  height: .45em;
+  margin-left: .45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-.2em) rotate(45deg);
+}
+.nav .sub {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 17rem;
+  padding: .5rem;
+  background: var(--verde);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.nav .has-sub.is-open .sub {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.nav .sub a {
+  border-radius: 6px;
+  padding: 9px 12px;
+  text-shadow: none;
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  font: 500 16px/1 var(--font-menu);
+  color: var(--niebla);
+  background: none;
+  border: 1px solid rgba(220, 229, 229, .6);
+  border-radius: 100px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+.menu-toggle__icono,
+.menu-toggle__icono::before,
+.menu-toggle__icono::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform .25s ease, background-color .25s ease;
+}
+.menu-toggle__icono { position: relative; }
+.menu-toggle__icono::before,
+.menu-toggle__icono::after { content: ""; position: absolute; left: 0; }
+.menu-toggle__icono::before { top: -6px; }
+.menu-toggle__icono::after { top: 6px; }
+.menu-abierto .menu-toggle__icono { background: transparent; }
+.menu-abierto .menu-toggle__icono::before { transform: translateY(6px) rotate(45deg); }
+.menu-abierto .menu-toggle__icono::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 880px) {
+  :root { --cabecera: 84px; }
+  .brand img, .is-scrolled .brand img { height: 60px; }
+  .js .menu-toggle { display: inline-flex; }
+  .js .nav {
+    position: fixed;
+    inset: var(--cabecera) 0 auto 0;
+    max-height: calc(100vh - var(--cabecera));
+    overflow-y: auto;
+    background: var(--verde);
+    padding: .5rem 1rem 1.25rem;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .25);
+    display: none;
+  }
+  .js .menu-abierto .nav { display: block; }
+  .nav > ul { flex-direction: column; align-items: stretch; gap: .15rem; }
+  .nav a, .nav button { width: 100%; text-align: left; padding: 12px 14px; text-shadow: none; }
+  .nav .sub {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 .75rem;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    display: none;
+  }
+  .nav .has-sub.is-open .sub { display: block; }
+  /* Sin JavaScript el menú se muestra entero, debajo del logotipo */
+  html:not(.js) .site-header { position: static; background: var(--verde); }
+  html:not(.js) .site-header__inner { flex-wrap: wrap; height: auto; padding-block: .75rem; }
+  html:not(.js) .nav .sub { display: block; }
+}
+
+/* ---------- Página: fondo a toda pantalla, como la web original ---------- */
+
+.pagina {
+  flex: 1 0 auto;
+  min-height: 100vh;
+  padding: calc(var(--cabecera) + 2rem) 0 4rem;
+  background-color: var(--gris);
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+
+.tema-inicio .pagina {
+  color: var(--niebla);
+  background-image: url("../img/fondo-inicio.jpg");
+}
+.tema-oscuro .pagina {
+  color: var(--niebla);
+  background-image: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), url("../img/fondo-paginas.jpg");
+}
+.tema-oscuro.fondo-unidad .pagina {
+  background-image: linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)), url("../img/fondo-unidad-pastoral.jpg");
+}
+.tema-claro .pagina {
+  color: var(--gris);
+  background-color: var(--niebla);
+  background-image: linear-gradient(rgba(220, 229, 229, .5), rgba(220, 229, 229, .5)), url("../img/fondo-paginas.jpg");
+}
+
+h1, h2, h3 {
+  font-family: var(--font-titulos);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 .5em;
+}
+h1 { font-size: clamp(2rem, 4.2vw, 45px); }
+h2 { font-size: clamp(1.7rem, 3.4vw, 37px); }
+h3 { font-size: clamp(1.4rem, 2.8vw, 31px); }
+
+.tema-inicio h1, .tema-inicio h2 { color: var(--verde-titulo-inicio); }
+.tema-oscuro h1, .tema-oscuro h2 { color: var(--verde-titulo-oscuro); }
+.tema-claro h1, .tema-claro h2, .tema-claro h3 { color: var(--verde-titulo-claro); }
+
+.centrado { text-align: center; }
+
+.cabecera-pagina {
+  max-width: 52rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+.cabecera-pagina p { margin: 0; }
+
+.texto-justificado {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Aparición suave del contenido (la original usaba un "blur-in") */
+.js .aparece {
+  animation: aparece 1s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes aparece {
+  from { opacity: 0; filter: blur(8px); transform: translateY(12px); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .aparece { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Inicio ---------- */
+
+.inicio {
+  min-height: calc(100vh - var(--cabecera) - 6rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+.inicio h1 {
+  max-width: 14em;
+  margin: 0;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+.inicio__diocesis {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .6);
+}
+
+/* Botones de la portada (módulo HTML original) */
+.contenedor-principal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 1rem;
+}
+.contenedor-botones {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.boton {
+  background-color: #ffffff;
+  color: var(--verde-boton-claro);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.1rem;
+  min-width: 160px;
+  text-align: center;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: aparecer 0.8s ease forwards;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.boton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+/* Retraso para que aparezcan uno después del otro */
+.boton:nth-child(1) { animation-delay: 1s; }
+.boton:nth-child(2) { animation-delay: 1.8s; }
+.mensaje-whatsapp {
+  color: #ffffff;
+  font-size: 1.05rem;
+  text-align: center;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: aparecer 0.8s ease forwards;
+  animation-delay: 2.6s;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
+.boton-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  animation-delay: 3.2s;
+}
+.boton-whatsapp svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton, .mensaje-whatsapp { animation: none; opacity: 1; transform: none; }
+}
+
+/* Cuadro de aviso: Retiro de Alabanza */
+#cuadroRetiro {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  background: #ffffff;
+  border-radius: 16px;
+  border-top: 5px solid var(--turquesa);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+  padding: 34px 40px 28px;
+  text-align: center;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#cuadroRetiro.oculto { display: none; }
+.retiro-cerrar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f3f4;
+  color: #444;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.retiro-cerrar:hover { background: #e3e6e8; }
+.retiro-titulo {
+  color: #111827;
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.retiro-fecha {
+  color: #555;
+  font-size: 20px;
+  margin: 0 0 22px;
+}
+.retiro-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+.retiro-boton {
+  display: inline-block;
+  min-width: 150px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.retiro-boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.retiro-boton-programa,
+.retiro-boton-apuntarme {
+  background: var(--turquesa);
+  color: #111;
+  border: 2px solid var(--turquesa);
+}
+/* Visor de la imagen del programa */
+#visorPrograma {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow: auto;
+  z-index: 2147483647;
+}
+#visorPrograma.abierto { display: flex; }
+#visorPrograma img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+}
+.visor-cerrar {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #222;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+.visor-cerrar:hover { background: #e3e6e8; }
+@media (max-width: 520px) {
+  #cuadroRetiro { padding: 40px 18px 22px; width: 90%; }
+  .retiro-titulo { font-size: 22px; }
+  .retiro-fecha { font-size: 17px; }
+}
+
+/* Ventana de avisos (se rellena desde la hoja de Google mediante Apps Script) */
+#widgetAvisosOverlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: transparent !important;
+  /* Sin fondo oscuro: el overlay no debe bloquear los clics sobre el resto
+     de la página, solo la tarjeta del aviso. */
+  pointer-events: none !important;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2147483646 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+#widgetAvisosOverlay.open { display: flex !important; }
+.widget-aviso-card {
+  position: relative;
+  pointer-events: auto !important;
+  background: #ffffff;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+  border-top: 5px solid var(--turquesa);
+  text-align: center;
+}
+.widget-aviso-cuerpo {
+  padding: 40px 46px 32px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  text-align: center;
+}
+.widget-aviso-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f3f4;
+  color: #444;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.widget-aviso-cerrar:hover { background: #e3e6e8; }
+/* Flechas laterales, pegadas al borde de la tarjeta, muy visibles */
+.widget-aviso-flecha {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--verde-boton-claro);
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.widget-aviso-flecha.visible { display: flex !important; }
+.widget-aviso-flecha:hover { background: #f1f3f4; }
+.widget-aviso-flecha-izq { left: 10px; }
+.widget-aviso-flecha-der { right: 10px; }
+.widget-aviso-titulo {
+  color: #111827;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  text-align: center;
+}
+.widget-aviso-descripcion {
+  color: #555;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 16px;
+}
+.widget-aviso-boton {
+  display: inline-block;
+  background: var(--turquesa);
+  color: #111;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+}
+@media (max-width: 520px) {
+  .widget-aviso-cuerpo { padding: 40px 28px 24px; }
+  .widget-aviso-titulo { font-size: 19px; }
+}
+
+/* ---------- La Unidad Pastoral ---------- */
+
+.unidad {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+.unidad p { margin: 0 0 1em; }
+
+.iglesias { padding: 40px 0 0; }
+.iglesias h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+.iglesias ul {
+  list-style: none;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0;
+}
+.iglesias li { margin: 8px 0; }
+a.iglesia {
+  display: block;
+  text-decoration: none;
+  color: #eee;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 18px;
+  transition: all 0.25s ease;
+  border-left: 4px solid transparent;
+}
+a.iglesia:hover,
+a.iglesia:focus-visible {
+  background: #f5c542;
+  color: #0b1b2b;
+  border-left: 4px solid #0b1b2b;
+  transform: translateX(8px);
+  font-weight: bold;
+}
+
+/* ---------- Horario de misas: calendario de Google ---------- */
+
+#calendario-contenedor {
+  --color-primario: #2c5f2d;
+  --color-borde: #e0e0e0;
+  --color-fecha-bg: #2c5f2d;
+  --color-fecha-texto: #ffffff;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+}
+#calendario-titulo {
+  font-family: inherit;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+  color: #ffffff;
+  border-bottom: 2px solid var(--color-primario);
+  padding-bottom: 8px;
+}
+/* Controles: navegación y deslizante */
+#calendario-controles {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-borde);
+}
+#calendario-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#calendario-nav button {
+  background: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+  min-width: 48px;
+}
+#calendario-nav button:hover { opacity: 0.85; }
+#calendario-nav button.hoy-btn {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  font-size: 0.95rem;
+  padding: 12px 16px;
+  min-width: auto;
+}
+#calendario-periodo-label {
+  flex: 1 1 auto;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  min-width: 160px;
+  color: #ffffff;
+}
+#calendario-slider-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #ffffff;
+}
+#calendario-slider-container label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#calendario-slider {
+  flex: 1;
+  accent-color: var(--color-primario);
+}
+#calendario-slider-valor {
+  font-weight: 600;
+  color: #ffffff;
+}
+.evento {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-borde);
+  align-items: flex-start;
+}
+.evento:last-child { border-bottom: none; }
+.evento-fecha {
+  flex-shrink: 0;
+  width: 60px;
+  text-align: center;
+  background: var(--color-fecha-bg);
+  color: var(--color-fecha-texto);
+  border-radius: 8px;
+  padding: 8px 4px;
+  line-height: 1.1;
+}
+.evento-fecha .dia-semana {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  display: block;
+  opacity: 0.85;
+  margin-bottom: 2px;
+}
+.evento-fecha .dia {
+  font-size: 1.3rem;
+  font-weight: bold;
+  display: block;
+}
+.evento-fecha .mes {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  display: block;
+}
+.evento-info { flex: 1; }
+.evento-titulo {
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+}
+.evento-hora,
+.evento-lugar {
+  font-size: 0.85rem;
+  color: #ffffff;
+  margin: 2px 0;
+}
+.evento-lugar a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+}
+.evento-lugar a:hover { text-decoration-style: solid; }
+.evento-descripcion {
+  font-size: 0.85rem;
+  margin-top: 6px;
+  color: #ffffff;
+}
+#calendario-estado {
+  text-align: center;
+  padding: 24px;
+  color: #ffffff;
+}
+#calendario-error {
+  text-align: center;
+  padding: 16px;
+  color: #b00020;
+  background: #fdecea;
+  border-radius: 8px;
+  display: none;
+}
+
+.calendario-incrustado {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+}
+.calendario-incrustado iframe {
+  display: block;
+  border: solid 1px #777;
+  width: 100%;
+  height: 600px;
+  background: #fff;
+}
+
+/* ---------- Iglesias ---------- */
+
+.iglesia-ficha {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "fotos texto"
+    "titulo principal";
+  gap: 2rem 2.5rem;
+  align-items: center;
+}
+.iglesia-ficha__fotos {
+  grid-area: fotos;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: end;
+}
+.iglesia-ficha__fotos img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+}
+.iglesia-ficha__fotos img:first-child { aspect-ratio: 1 / 1; }
+.iglesia-ficha__fotos img:last-child { aspect-ratio: 304 / 387; }
+.iglesia-ficha__texto { grid-area: texto; }
+.iglesia-ficha__texto p { margin: 0; }
+.iglesia-ficha__titulo { grid-area: titulo; }
+.iglesia-ficha__titulo .lema {
+  font-size: clamp(1.4rem, 2.8vw, 31px);
+  margin-bottom: 1.2rem;
+}
+.iglesia-ficha__principal {
+  grid-area: principal;
+  margin: 0;
+}
+.iglesia-ficha__principal img {
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 400 18px/1.2 var(--font);
+  color: var(--niebla);
+  background: var(--verde-boton);
+  border: 1px solid var(--verde-boton);
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.btn:hover { background: var(--verde); transform: translateY(-2px); }
+
+@media (max-width: 760px) {
+  .iglesia-ficha {
+    grid-template-columns: 1fr;
+    grid-template-areas: "titulo" "principal" "texto" "fotos";
+  }
+}
+
+/* ---------- Retiro: formulario de inscripción ---------- */
+
+.retiro-cabecera h1 {
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, .6);
+}
+
+.form-retiro {
+  --fondo: #EEF1F3;
+  --panel: #FFFFFF;
+  --tinta: #1D2833;
+  --tinta-suave: #5A6773;
+  --linea: #C9D1D8;
+  --acento: #26476B;
+  --acento-fuerte: #1A3350;
+  --completo: #9B3A3A;
+  --ok: #2E6B4F;
+  max-width: 34rem;
+  margin: 0 auto;
+  color: var(--tinta);
+  font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+.form-retiro * { box-sizing: border-box; }
+.form-retiro h1 {
+  margin: 0 0 6px;
+  font-family: "Literata", Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+.form-retiro .intro { margin: 0 0 28px; color: var(--tinta-suave); }
+.form-retiro .campo { margin-bottom: 20px; }
+.form-retiro label.etiqueta,
+.form-retiro legend {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0;
+}
+.form-retiro input[type="text"],
+.form-retiro input[type="tel"] {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1.5px solid var(--linea);
+  border-radius: 5px;
+}
+.form-retiro input[type="text"]:focus,
+.form-retiro input[type="tel"]:focus { border-color: var(--acento); }
+.form-retiro :focus-visible { outline: 3px solid #7FA6CF; outline-offset: 2px; }
+.form-retiro fieldset { border: 0; margin: 0 0 24px; padding: 0; min-width: 0; }
+.form-retiro .ayuda { margin: 0 0 10px; font-size: 0.9rem; color: var(--tinta-suave); }
+.form-retiro .dia {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  border: 1.5px solid var(--linea);
+  border-radius: 5px;
+  cursor: pointer;
+  background: #fff;
+}
+.form-retiro .dia:has(input:checked) { border-color: var(--acento); background: #E8EEF5; }
+.form-retiro .dia input { width: 22px; height: 22px; accent-color: var(--acento); flex: none; margin: 0; }
+.form-retiro .dia .nombre { font-weight: 600; flex: 1; }
+.form-retiro .dia .plazas { font-size: 0.9rem; color: var(--tinta-suave); text-align: right; }
+.form-retiro .dia.agotado { background: #F4F4F4; cursor: not-allowed; }
+.form-retiro .dia.agotado .nombre { color: var(--tinta-suave); text-decoration: line-through; }
+.form-retiro .dia.agotado .plazas { color: var(--completo); font-weight: 600; }
+.form-retiro .dia.pocas .plazas { color: var(--completo); }
+.form-retiro button {
+  width: 100%;
+  padding: 14px 18px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: var(--acento);
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.form-retiro button:hover:not(:disabled) { background: var(--acento-fuerte); }
+.form-retiro button:disabled { background: #98A5B1; cursor: not-allowed; }
+.form-retiro .aviso {
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  border: 1.5px solid;
+}
+.form-retiro .aviso[hidden] { display: none; }
+.form-retiro .aviso.error { color: var(--completo); border-color: var(--completo); background: #FBF0F0; }
+.form-retiro .aviso.info { color: var(--tinta); border-color: var(--linea); background: #F5F7F8; }
+.form-retiro .confirmacion h2 {
+  margin: 0 0 8px;
+  font-family: "Literata", Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--ok);
+}
+.form-retiro .confirmacion p { margin: 0 0 8px; }
+/* Campo trampa para bots: fuera de la vista */
+.form-retiro .web { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 420px) {
+  .form-retiro .dia { flex-wrap: wrap; }
+  .form-retiro .dia .plazas { width: 100%; text-align: left; padding-left: 36px; }
+}
+/* Colores forzados: texto blanco sobre la foto de fondo */
+.form-retiro h1,
+.form-retiro .intro,
+.form-retiro .ayuda,
+.form-retiro label.etiqueta,
+.form-retiro legend,
+.form-retiro .confirmacion p { color: #FFFFFF !important; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+.form-retiro .confirmacion h2 { color: #9fe0bb; }
+.form-retiro input[type="text"],
+.form-retiro input[type="tel"] {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: #FFFFFF !important;
+}
+.form-retiro .dia .nombre,
+.form-retiro .dia.agotado .nombre { color: #000000 !important; }
+@media (prefers-reduced-motion: reduce) { .form-retiro * { transition: none !important; } }
+
+/* ---------- Pie ---------- */
+
+.site-footer {
+  flex-shrink: 0;
+  background: var(--verde);
+  color: var(--gris-pie);
+  padding: 2rem var(--margen);
+  text-align: center;
+}
+.site-footer p { margin: 0; }
+.site-footer a { color: #90eab7; }
+
+/* ---------- Página no encontrada ---------- */
+
+.no-encontrada { max-width: 40rem; margin: 0 auto; text-align: center; }
+.no-encontrada a { color: #90eab7; }
