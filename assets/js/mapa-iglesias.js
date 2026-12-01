@@ -127,12 +127,12 @@
         '<span class="marcador-iglesia__nombre">' + texto(ig.nombre) + "</span>";
       var ficha =
         '<a class="ficha-mapa" href="' + ig.url + '">' +
-        (ig.foto ? '<img src="' + ig.foto + '" alt="" width="240" height="160">' : "") +
+        (ig.foto ? '<img src="' + ig.foto + '" alt="" width="96" height="112">' : "") +
         '<span class="ficha-mapa__nombre">' + texto(ig.nombre) + "</span>" +
         (ig.lema ? '<span class="ficha-mapa__lema">' + texto(ig.lema) + "</span>" : "") +
         '<span class="ficha-mapa__ir">Ver la iglesia →</span>' +
         "</a>";
-      var popup = new ml.Popup({ offset: desplazamientos, maxWidth: "260px", className: "popup-iglesia" }).setHTML(ficha);
+      var popup = new ml.Popup({ offset: desplazamientos, maxWidth: "300px", className: "popup-iglesia" }).setHTML(ficha);
       new ml.Marker({ element: el, anchor: "bottom" }).setLngLat([ig.lng, ig.lat]).setPopup(popup).addTo(mapa);
     });
 
