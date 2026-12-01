@@ -214,7 +214,7 @@ a { color: inherit; }
     box-shadow: 0 12px 24px rgba(0, 0, 0, .25);
     display: none;
   }
-  .js .menu-abierto .nav { display: block; }
+  .js.menu-abierto .nav { display: block; }
   .nav > ul { flex-direction: column; align-items: stretch; gap: .15rem; }
   .nav a, .nav button { width: 100%; text-align: left; padding: 12px 14px; text-shadow: none; }
   .nav .sub {
@@ -527,13 +527,13 @@ h3 { font-size: clamp(1.4rem, 2.8vw, 31px); }
   text-align: center;
   margin-bottom: 30px;
 }
-.iglesias ul {
+.lista-iglesias {
   list-style: none;
   max-width: 600px;
   margin: 0 auto;
   padding: 0;
 }
-.iglesias li { margin: 8px 0; }
+.lista-iglesias li { margin: 8px 0; }
 a.iglesia {
   display: block;
   text-decoration: none;
@@ -552,6 +552,108 @@ a.iglesia:focus-visible {
   transform: translateX(8px);
   font-weight: bold;
 }
+
+/* Lista / Mapa */
+.vistas {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  margin: -10px auto 24px;
+  padding: 4px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, .14);
+}
+.vistas[hidden] { display: none; }
+.vistas button {
+  font: 500 16px/1 var(--font-menu);
+  text-transform: uppercase;
+  color: var(--niebla);
+  background: none;
+  border: 0;
+  border-radius: 100px;
+  padding: 10px 22px;
+  cursor: pointer;
+}
+.vistas button:hover { background: rgba(255, 255, 255, .14); }
+.vistas button[aria-selected="true"] { background: #fff; color: var(--gris); }
+
+.mapa-iglesias {
+  height: clamp(340px, 58vh, 560px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #cfd8d3;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .35);
+}
+.mapa-iglesias.is-cargando {
+  background: linear-gradient(90deg, #cfd8d3 0%, #e3e9e5 50%, #cfd8d3 100%) 0 0 / 200% 100%;
+  animation: cargando 1.2s linear infinite;
+}
+@keyframes cargando { to { background-position: -200% 0; } }
+.mapa-ayuda {
+  margin: 12px 0 0;
+  font-size: 15px;
+  text-align: center;
+  opacity: .85;
+}
+.mapa-error {
+  margin: 0;
+  padding: 2rem;
+  color: var(--gris);
+  text-align: center;
+}
+
+/* Marcadores, etiquetas y fichas del mapa (Leaflet) */
+.marcador-iglesia { background: none; border: 0; }
+.marcador-iglesia svg { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.leaflet-marker-icon.marcador-iglesia:focus-visible { outline: 3px solid #0b1b2b; outline-offset: 2px; border-radius: 50%; }
+.tooltip-iglesia {
+  font: 500 14px/1.2 var(--font);
+  color: var(--gris);
+}
+.popup-iglesia .leaflet-popup-content-wrapper { padding: 0; border-radius: 12px; overflow: hidden; }
+.popup-iglesia .leaflet-popup-content { margin: 0; width: 240px !important; }
+.popup-iglesia a.leaflet-popup-close-button {
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .9);
+  color: #333;
+  font: 18px/26px Arial, sans-serif;
+}
+.ficha-mapa {
+  display: block;
+  color: var(--gris);
+  text-decoration: none;
+  font-family: var(--font);
+}
+.ficha-mapa img { width: 100%; height: 160px; object-fit: cover; }
+.ficha-mapa__nombre {
+  display: block;
+  padding: 12px 14px 4px;
+  font: 400 18px/1.2 var(--font-titulos);
+  color: var(--verde-titulo-claro);
+}
+.ficha-mapa__lema {
+  display: block;
+  padding: 0 14px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ficha-mapa__ir {
+  display: inline-block;
+  margin: 10px 14px 14px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--verde-boton);
+  color: var(--niebla);
+  font-size: 15px;
+  transition: background-color .2s ease;
+}
+.ficha-mapa:hover .ficha-mapa__ir,
+.ficha-mapa:focus-visible .ficha-mapa__ir { background: var(--verde); }
 
 /* ---------- Horario de misas: calendario de Google ---------- */
 

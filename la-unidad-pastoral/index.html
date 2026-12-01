@@ -64,19 +64,29 @@
 
       <section class="iglesias aparece" style="--d:.3s" aria-labelledby="titulo-iglesias">
         <h2 id="titulo-iglesias">Iglesias de la unidad pastoral</h2>
-        <ul>
-          <li><a class="iglesia" href="../santiago-de-albandi/">Iglesia de Santiago de Albandi</a></li>
-          <li><a class="iglesia" href="../lorenzo-de-carrio/">Iglesia de San Lorenzo de Carrió</a></li>
-          <li><a class="iglesia" href="../juan-de-pervera/">Iglesia de San Juan de Pervera</a></li>
-          <li><a class="iglesia" href="../anxelin-de-la-guarda/">Capilla del Anxelín de la Guarda</a></li>
-          <li><a class="iglesia" href="../iglesia-prendes/">Iglesia de Prendes</a></li>
-          <li><a class="iglesia" href="../esteban-guimaran/">Parroquia católica San Esteban de Guimarán</a></li>
-          <li><a class="iglesia" href="../santuario-remedios/">Santuario de Nuestra Señora de los Remedios</a></li>
-          <li><a class="iglesia" href="../eulalia-del-valle/">Iglesia de Santa Eulalia del Valle</a></li>
-          <li><a class="iglesia" href="../santa-maria/">Iglesia de Santa María</a></li>
-          <li><a class="iglesia" href="../santiago-de-ambas/">Iglesia de Santiago de Ambás</a></li>
-          <li><a class="iglesia" href="../san-juan-bautista/">Iglesia de San Juan Bautista</a></li>
-        </ul>
+        <div class="vistas" role="tablist" aria-label="Ver las iglesias como" hidden>
+          <button type="button" role="tab" id="pestana-lista" aria-controls="vista-lista" aria-selected="true">Lista</button>
+          <button type="button" role="tab" id="pestana-mapa" aria-controls="vista-mapa" aria-selected="false" tabindex="-1">Mapa</button>
+        </div>
+        <div id="vista-lista" role="tabpanel" aria-labelledby="pestana-lista">
+          <ul class="lista-iglesias">
+            <li data-lat="43.5631051" data-lng="-5.7383925" data-lema="La iglesia que ardió antes de la guerra" data-foto="../assets/img/miniaturas/santiago-de-albandi.jpg"><a class="iglesia" href="../santiago-de-albandi/">Iglesia de Santiago de Albandi</a></li>
+            <li data-lat="43.5556372" data-lng="-5.7317688" data-lema="Reconstruida por los propios vecinos en plena posguerra." data-foto="../assets/img/miniaturas/lorenzo-de-carrio.jpg"><a class="iglesia" href="../lorenzo-de-carrio/">Iglesia de San Lorenzo de Carrió</a></li>
+            <li data-lat="43.5516715" data-lng="-5.7392096" data-lema="La portada románica tardía que anuncia ya el gótico." data-foto="../assets/img/miniaturas/juan-de-pervera.jpg"><a class="iglesia" href="../juan-de-pervera/">Iglesia de San Juan de Pervera</a></li>
+            <li data-lat="43.5597398" data-lng="-5.7582871" data-lema="Una capilla donde descansar en los brazos del santo ángel." data-foto="../assets/img/miniaturas/anxelin-de-la-guarda.jpg"><a class="iglesia" href="../anxelin-de-la-guarda/">Capilla del Anxelín de la Guarda</a></li>
+            <li data-lat="43.5601805" data-lng="-5.7566701" data-lema="Una iglesia con más de mil años de historia" data-foto="../assets/img/miniaturas/iglesia-prendes.jpg"><a class="iglesia" href="../iglesia-prendes/">Iglesia de Prendes</a></li>
+            <li data-lat="43.5445663" data-lng="-5.7724367" data-lema="Posible donación real de Alfonso III que da nombre al pueblo." data-foto="../assets/img/miniaturas/esteban-guimaran.jpg"><a class="iglesia" href="../esteban-guimaran/">Parroquia católica San Esteban de Guimarán</a></li>
+            <li data-lat="43.5397082" data-lng="-5.7736901" data-lema="La patrona de Carreño, coronada por el papa Juan XXIII" data-foto="../assets/img/miniaturas/santuario-remedios.jpg"><a class="iglesia" href="../santuario-remedios/">Santuario de Nuestra Señora de los Remedios</a></li>
+            <li data-lat="43.5359813" data-lng="-5.7861964" data-lema="Guarda una lápida visigótica del siglo X en su pórtico." data-foto="../assets/img/miniaturas/eulalia-del-valle.jpg"><a class="iglesia" href="../eulalia-del-valle/">Iglesia de Santa Eulalia del Valle</a></li>
+            <li data-lat="43.5449658" data-lng="-5.80849" data-lema="El templo románico más importante de Carreño, con tres portadas." data-foto="../assets/img/miniaturas/santa-maria.jpg"><a class="iglesia" href="../santa-maria/">Iglesia de Santa María</a></li>
+            <li data-lat="43.5260974" data-lng="-5.8056671" data-lema="Reconstruida con piedra de un torreón medieval." data-foto="../assets/img/miniaturas/santiago-de-ambas.jpg"><a class="iglesia" href="../santiago-de-ambas/">Iglesia de Santiago de Ambás</a></li>
+            <li data-lat="43.5304253" data-lng="-5.8300127" data-lema="Citada ya en un testamento real del año 905." data-foto="../assets/img/miniaturas/san-juan-bautista.jpg"><a class="iglesia" href="../san-juan-bautista/">Iglesia de San Juan Bautista</a></li>
+          </ul>
+        </div>
+        <div id="vista-mapa" role="tabpanel" aria-labelledby="pestana-mapa" hidden>
+          <div class="mapa-iglesias" id="mapa-iglesias" aria-label="Mapa de las iglesias de la Unidad Pastoral"></div>
+          <p class="mapa-ayuda">Pulsa una iglesia en el mapa para ver su ficha.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -84,5 +94,6 @@
   <footer class="site-footer">
     <p>Unidad Pastoral Guimarán, diócesis de Oviedo</p>
   </footer>
+  <script src="../assets/js/mapa-iglesias.js"></script>
 </body>
 </html>

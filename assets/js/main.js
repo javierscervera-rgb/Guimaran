@@ -11,6 +11,29 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  // ---------- Portada: el título sube suavemente cuando aparecen los botones ----------
+  // avisos.js muestra los botones (display: flex) cuando sabe si hay avisos. En vez de
+  // aparecer de golpe, el bloque crece desde altura cero y el título, que está centrado,
+  // se desliza hacia arriba. Los botones salen en el mismo momento que antes.
+  var botones = document.getElementById("contenedorBotones");
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (botones && botones.animate && "MutationObserver" in window && !sinMovimiento) {
+    var visibles = getComputedStyle(botones).display !== "none";
+    new MutationObserver(function () {
+      var ahora = getComputedStyle(botones).display !== "none";
+      if (ahora && !visibles) {
+        var alto = botones.offsetHeight;
+        var margen = getComputedStyle(botones).marginTop;
+        var hueco = parseFloat(getComputedStyle(botones.parentNode).rowGap) || 0;
+        botones.animate([
+          { height: "0px", minHeight: "0px", marginTop: -hueco + "px", overflow: "hidden" },
+          { height: alto + "px", minHeight: "0px", marginTop: margen, overflow: "hidden" }
+        ], { duration: 800, easing: "cubic-bezier(.2, .7, .2, 1)" });
+      }
+      visibles = ahora;
+    }).observe(botones, { attributes: true, attributeFilter: ["style"] });
+  }
+
   // ---------- Menú en móvil ----------
   var toggle = document.querySelector(".menu-toggle");
   var nav = document.getElementById("menu");
