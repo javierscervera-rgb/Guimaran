@@ -2,7 +2,7 @@
 
 Nueva versión de [upguimaran.es](https://www.upguimaran.es), migrada desde el editor de webs de IONOS (MyWebsite NOW) a una web estática en GitHub Pages.
 
-Vista previa mientras el dominio sigue en IONOS: <https://javierscervera-rgb.github.io/Guimaran/>
+Publicada en <https://www.upguimaran.es> desde el 1 de diciembre de 2026 (la dirección `javierscervera-rgb.github.io/Guimaran/` redirige ahí).
 
 ## Páginas
 
@@ -36,7 +36,7 @@ Los bloques de HTML propio que había en la web de IONOS se han copiado **con el
 
 Comprobado desde la vista previa en github.io: el Apps Script de los avisos responde bien.
 
-**Calendario de misas en la vista previa.** La clave de Google Calendar solo admite peticiones que vengan de upguimaran.es, así que en `javierscervera-rgb.github.io` sale "Permission denied on the service". Cuando el dominio apunte a GitHub Pages funcionará sin cambios. Si quieres verlo ya en la vista previa: [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → Credenciales → la clave de API → Restricciones de aplicaciones → Sitios web → añade `https://javierscervera-rgb.github.io/*`.
+**Calendario de misas.** La clave de Google Calendar solo admite peticiones que vengan de upguimaran.es. Si algún día la web se sirve desde otra dirección, hay que añadirla en [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → Credenciales → la clave de API → Restricciones de aplicaciones → Sitios web.
 
 **Gestor de avisos.** Como en la web antigua, cualquiera que conozca la dirección `/avisos/` puede crear o borrar avisos: la página no pide contraseña y el Apps Script acepta las peticiones. Si quieres protegerlo, hay que hacerlo en el Apps Script (por ejemplo, exigir una clave en cada petición de cambio).
 
