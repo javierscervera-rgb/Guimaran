@@ -77,7 +77,7 @@ En IONOS → **Dominios y SSL** → upguimaran.es → **DNS**, deja así los reg
 | AAAA | @ | 2606:50c0:8003::153 |
 | CNAME | www | javierscervera-rgb.github.io |
 
-Los registros actuales de la web (A `@` → 217.160.0.87, AAAA `@` → 2001:8d8:100f:f000::200 y A `www` → 212.227.172.250, de MyWebsite) se editan o se borran; no puede quedar ninguno. Después se añade a este repositorio un archivo `CNAME` con `www.upguimaran.es` y se activa **Enforce HTTPS** en Settings → Pages.
+Los registros actuales de la web son de MyWebsite NOW y en IONOS no se pueden borrar, solo editar (lápiz) o desactivar (⊘): A `@` 217.160.0.87 y AAAA `@` 2001:8d8:100f:f000::200 se editan con los valores primeros de la tabla; A `www` 212.227.172.250 y AAAA `www` 2001:8d8:105:1:0:1:0:6 se desactivan antes de añadir el CNAME. No puede quedar ninguno activo. Los TXT `_dep_ws_mutex` y `_dep_ws_mutex.www` también son de MyWebsite; no molestan y se pueden borrar al dar de baja MyWebsite. Después se añade a este repositorio un archivo `CNAME` con `www.upguimaran.es` y se activa **Enforce HTTPS** en Settings → Pages.
 
 ## Cambios respecto a la web original
 
