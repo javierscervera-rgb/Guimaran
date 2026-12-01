@@ -95,7 +95,22 @@
         .bindTooltip(texto(ig.nombre), { direction: "right", className: "tooltip-iglesia" })
         .addTo(mapa);
     });
-    mapa.fitBounds(limites, { padding: [36, 36] });
+    var encuadre = { padding: [36, 36] };
+    mapa.fitBounds(limites, encuadre);
+
+    // Si el tamaño del mapa cambia (giro del móvil, estilos que cargan tarde...),
+    // se vuelve a encuadrar mientras el visitante no lo haya movido.
+    var movido = false;
+    ["pointerdown", "wheel", "keydown"].forEach(function (ev) {
+      contenedor.addEventListener(ev, function () { movido = true; }, { passive: true });
+    });
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        if (!contenedor.offsetHeight) return;
+        mapa.invalidateSize();
+        if (!movido) mapa.fitBounds(limites, encuadre);
+      }).observe(contenedor);
+    }
   }
 
   function mostrar(cual, enfocar) {
