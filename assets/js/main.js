@@ -38,14 +38,18 @@
   subs.forEach(function (li) {
     var btn = li.querySelector("button");
     var timer;
+    var abiertoPorRaton = 0;
     btn.addEventListener("click", function () {
-      var abierto = li.classList.toggle("is-open");
+      // Si el ratón acaba de abrirlo al pasar por encima, el clic no lo cierra
+      var abierto = Date.now() - abiertoPorRaton < 500 ? true : !li.classList.contains("is-open");
+      li.classList.toggle("is-open", abierto);
       btn.setAttribute("aria-expanded", abierto ? "true" : "false");
       cerrarSubs(li);
     });
     li.addEventListener("mouseenter", function () {
       if (!hoverable.matches) return;
       clearTimeout(timer);
+      if (!li.classList.contains("is-open")) abiertoPorRaton = Date.now();
       li.classList.add("is-open");
       btn.setAttribute("aria-expanded", "true");
     });
