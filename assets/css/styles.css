@@ -318,9 +318,10 @@ h3 { font-size: clamp(1.4rem, 2.8vw, 31px); }
   gap: 1.5rem;
   text-align: center;
 }
-.inicio h1 {
-  max-width: 14em;
+.tema-inicio .inicio h1 {
+  max-width: 10.5em;
   margin: 0;
+  color: #ffffff;
   text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
 }
 .inicio__diocesis {
@@ -405,10 +406,11 @@ h3 { font-size: clamp(1.4rem, 2.8vw, 31px); }
 /* Cuadro de aviso: Retiro de Alabanza */
 #cuadroRetiro {
   position: fixed;
-  top: 20px;
+  top: calc(var(--cabecera) + 16px);
   left: 50%;
   transform: translateX(-50%);
   width: 80%;
+  max-width: 420px;
   background: #ffffff;
   border-radius: 16px;
   border-top: 5px solid var(--turquesa);
@@ -924,6 +926,12 @@ a.iglesia:focus-visible {
   --ok: #2E6B4F;
   max-width: 34rem;
   margin: 0 auto;
+  padding: 24px clamp(16px, 4vw, 32px) 28px;
+  border-radius: 14px;
+  background: rgba(20, 42, 30, .62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
   color: var(--tinta);
   font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 17px;
