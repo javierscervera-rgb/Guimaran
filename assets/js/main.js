@@ -28,7 +28,7 @@
         botones.animate([
           { height: "0px", minHeight: "0px", marginTop: -hueco + "px", overflow: "hidden" },
           { height: alto + "px", minHeight: "0px", marginTop: margen, overflow: "hidden" }
-        ], { duration: 800, easing: "cubic-bezier(.2, .7, .2, 1)" });
+        ], { duration: 900, easing: "cubic-bezier(.45, 0, .2, 1)" });
       }
       visibles = ahora;
     }).observe(botones, { attributes: true, attributeFilter: ["style"] });

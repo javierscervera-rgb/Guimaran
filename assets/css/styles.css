@@ -614,6 +614,7 @@ a.iglesia:focus-visible {
 .popup-iglesia .leaflet-popup-content-wrapper { padding: 0; border-radius: 12px; overflow: hidden; }
 .popup-iglesia .leaflet-popup-content { margin: 0; width: 240px !important; }
 .popup-iglesia a.leaflet-popup-close-button {
+  z-index: 2;
   top: 6px;
   right: 6px;
   width: 26px;
@@ -623,7 +624,7 @@ a.iglesia:focus-visible {
   color: #333;
   font: 18px/26px Arial, sans-serif;
 }
-.ficha-mapa {
+.leaflet-container a.ficha-mapa {
   display: block;
   color: var(--gris);
   text-decoration: none;

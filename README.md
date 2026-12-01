@@ -21,7 +21,7 @@ Todas conservan la misma dirección que en la web antigua.
 
 `esteban-quimaran/` solo redirige a `esteban-guimaran/` (la lista de iglesias de la web antigua enlazaba a esa dirección, que no existía). `404.html` es la página de "no encontrada".
 
-Estilos en `assets/css/styles.css`; cabecera, menú y entrada de los botones de la portada en `assets/js/main.js`; lista y mapa de iglesias en `assets/js/mapa-iglesias.js`. Las páginas enlazan estos archivos con `?v=2`: si cambias alguno, sube ese número en todas las páginas para que los navegadores no usen la versión antigua guardada.
+Estilos en `assets/css/styles.css`; cabecera, menú y entrada de los botones de la portada en `assets/js/main.js`; lista y mapa de iglesias en `assets/js/mapa-iglesias.js`. Las páginas enlazan estos archivos con `?v=3`: si cambias alguno, sube ese número en todas las páginas para que los navegadores no usen la versión antigua guardada.
 
 **Mapa de iglesias** (La Unidad Pastoral → Mapa, o `/la-unidad-pastoral/#mapa`). Usa [Leaflet](https://leafletjs.com) y los mapas de [OpenStreetMap](https://www.openstreetmap.org), sin clave ni cuenta. Las coordenadas, el lema y la foto de cada iglesia están en los atributos `data-lat`, `data-lng`, `data-lema` y `data-foto` de su `<li>` en `la-unidad-pastoral/index.html`; las fotos pequeñas están en `assets/img/miniaturas/`. Las coordenadas salen de los enlaces de Google Maps de cada iglesia.
 
